@@ -27,7 +27,7 @@
   body.rotate video {
     width: 100vh;
     height: 100vw;
-    transform: translate(-50%, -50%) rotate(90deg);
+    transform: translate(-50%, -50%) rotate(var(--rotate-deg, 90deg));
     position: absolute;
     top: 50%;
     left: 50%;
@@ -57,8 +57,12 @@
   <button id="sound-btn">Ativar som</button>
 
   <script>
-    if (new URLSearchParams(location.search).get('rotate') !== '0') {
+    const rotateParam = new URLSearchParams(location.search).get('rotate');
+    if (rotateParam !== '0') {
       document.body.classList.add('rotate');
+      if (rotateParam === '-1') {
+        document.body.style.setProperty('--rotate-deg', '-90deg');
+      }
     }
 
     const video = document.getElementById('v');
