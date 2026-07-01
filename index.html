@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Mr. Navalha - Anúncio</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    width: 100%;
+    background: #000;
+    overflow: hidden;
+  }
+
+  /* Normal case: TV really is portrait, video just fills the screen */
+  video {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Rotated case: physical panel is landscape mounted sideways.
+     Activated only with ?rotate=1 in the URL. Rotates 90deg clockwise
+     and swaps width/height so it fills the real (landscape) viewport.
+     If the mount is the other way, change 90deg to -90deg below. */
+  body.rotate video {
+    width: 100vh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+  }
+
+  #sound-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 10;
+    padding: 14px 22px;
+    font-size: 18px;
+    font-family: sans-serif;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 8px;
+  }
+
+  #sound-btn.hidden {
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <video id="v" src="video.mp4" autoplay loop playsinline></video>
+  <button id="sound-btn">Ativar som</button>
+
+  <script>
+    if (new URLSearchParams(location.search).get('rotate') !== '0') {
+      document.body.classList.add('rotate');
+    }
+
+    const video = document.getElementById('v');
+    const btn = document.getElementById('sound-btn');
+
+    video.play().then(() => {
+      btn.classList.add('hidden');
+    }).catch(() => {
+      // autoplay with sound was blocked, button stays visible
+    });
+
+    btn.addEventListener('click', () => {
+      video.muted = false;
+      video.play();
+      btn.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
